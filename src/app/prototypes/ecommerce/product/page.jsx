@@ -1,9 +1,10 @@
 import ProductPurchaseApp from "./ProductPurchaseApp";
 
 export const metadata = {
-    title: "TechNest Store | Product Demo",
+    title: { absolute: "TechNest Store | Product Demo" },
     description: "High-fidelity e-commerce product checkout prototype for TechNest",
-    robots: "noindex, nofollow",
+    robots: { index: false, follow: false },
+    alternates: { canonical: "/prototypes/ecommerce/product" },
 };
 
 export default function ProductPrototypePage() {

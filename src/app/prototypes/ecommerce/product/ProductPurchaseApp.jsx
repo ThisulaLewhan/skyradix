@@ -70,11 +70,15 @@ export default function ProductPurchaseApp() {
 
     return (
         <div className={`min-h-screen bg-white text-[#1a1a1a] overflow-x-hidden ${inter.className}`}>
-            {/* Hide Global Navbar & Footer from the preview */}
+            {/* Hide Global Navbar, Footer, & Neon Scrollbar from the preview */}
             <style dangerouslySetInnerHTML={{
                 __html: `
         body > nav { display: none !important; }
         body > footer { display: none !important; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
       `}} />
 
             {/* SAFETY BANNER: BACK BUTTON */}

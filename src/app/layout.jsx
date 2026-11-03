@@ -5,6 +5,7 @@ import StructuredData from "@/components/MiscComponents/StructuredData";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 import { Poppins } from 'next/font/google';
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, FOUNDER } from "@/lib/seo";
 
 const poppins = Poppins({
   weight: ['300', '400', '500', '600', '700', '800'],
@@ -13,68 +14,68 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
+const HOME_TITLE = "Skyradix | Software, Web & Mobile App Development Company in Sri Lanka";
+const HOME_DESCRIPTION = "Skyradix is a software development company in Colombo, Sri Lanka, founded by Thisula Lewhan. We build custom websites, mobile apps, SaaS platforms and ERP systems designed to help businesses grow.";
+
 export const metadata = {
-  title: "Skyradix Solutions",
-  metadataBase: new URL("https://skyradix.com"),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: "%s | Skyradix",
+  },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   alternates: {
     canonical: "./",
   },
-  description: "Skyradix delivers cutting-edge web, mobile, and software solutions, seamlessly integrating behavioral strategies to ensure digital success.",
   keywords: [
-    "Custom software development agency",
-    "Full-stack web application development",
-    "Cross-platform mobile app developers",
-    "Enterprise B2B software solutions",
-    "Custom iOS and Android app development",
-    "SaaS platform development company",
-    "Cloud-based ERP implementation",
-    "Custom ERP solutions for growing businesses",
-    "Scalable SaaS architecture design",
-    "Data-driven digital growth strategy",
-    "Conversion rate optimization (CRO) services",
-    "UI/UX product design agency",
-    "User-centric digital product design",
-    "Top IT solutions company Sri Lanka",
-    "Custom software development Colombo",
-    "Best web development agency Sri Lanka",
-    "Enterprise ERP solutions Sri Lanka",
-    "Digital growth marketing Colombo",
-    "Future-proof enterprise software architecture",
-    "End-to-end digital product design and development",
-    "Next-gen SaaS platform developers",
-    "Automated business systems and ERP integration",
-    "Scalable digital growth strategies for tech startups",
     "Skyradix",
     "Skyradix Solutions",
-    "Skyradix IT services",
-    "Skyradix software development",
-    "Thisula",
-    "Lewhan",
-    "Thisula Lewhan"
+    "Thisula Lewhan",
+    "Software development company Sri Lanka",
+    "Custom software development Colombo",
+    "Web development company Sri Lanka",
+    "Mobile app development Sri Lanka",
+    "SaaS platform development",
+    "ERP solutions Sri Lanka",
+    "UI/UX design agency Sri Lanka",
+    "Gym management software",
   ],
-  robots: "index, follow",
-  authors: [{ name: "Skyradix Team", url: "https://skyradix.com" }],
+  authors: [{ name: FOUNDER.name, url: FOUNDER.url }],
+  creator: FOUNDER.name,
+  publisher: SITE_NAME,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Skyradix | Web, Mobile & Software Innovation",
-    description: "At Skyradix, we merge innovation with strategy to build powerful web, mobile, and software solutions that drive business success.",
-    url: "https://skyradix.com",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "https://skyradix.com/images/main-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Skyradix - Web, Mobile & Software Innovation",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: "@skyradix",
-    title: "Skyradix | Web, Mobile & Software Innovation",
-    description: "We create technology-driven solutions for businesses, integrating strategy into every project for maximum impact.",
-    images: ["https://skyradix.com/images/main-logo.png"],
-  }
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the Search Console HTML-tag token to verify ownership
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export default function RootLayout({ children }) {

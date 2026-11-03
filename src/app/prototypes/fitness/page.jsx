@@ -1,9 +1,10 @@
 import FitnessApp from "./FitnessApp";
 
 export const metadata = {
-    title: "Vanguard Fitness | Demo",
+    title: { absolute: "Vanguard Fitness | Demo" },
     description: "A prototype fitness portfolio site by Skyradix Solutions. Not a real business.",
-    robots: "noindex, nofollow",
+    robots: { index: false, follow: false },
+    alternates: { canonical: "/prototypes/fitness" },
 };
 
 export default function FitnessPage() {

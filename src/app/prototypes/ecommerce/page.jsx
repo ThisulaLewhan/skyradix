@@ -1,9 +1,10 @@
 import EcommerceApp from "./EcommerceApp";
 
 export const metadata = {
-    title: "TechNest Store | Demo",
+    title: { absolute: "TechNest Store | Demo" },
     description: "High-fidelity e-commerce prototype for TechNest",
-    robots: "noindex, nofollow",
+    robots: { index: false, follow: false },
+    alternates: { canonical: "/prototypes/ecommerce" },
 };
 
 export default function EcommercePrototypePage() {
