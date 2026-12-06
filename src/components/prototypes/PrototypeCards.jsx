@@ -26,18 +26,35 @@ const prototypes = [
         bgClass: "",
         borderClass: "!border-indigo-500/50 hover:!border-indigo-400",
         shadowClass: "shadow-none hover:shadow-[0_0_30px_rgba(99,102,241,0.6)]"
+    },
+    {
+        id: "restaurant",
+        title: "Restaurant & Dining",
+        icon: <img src="/images/fluent-restaurant.png" alt="Restaurant" className="w-10 h-10 object-contain drop-shadow-sm" />,
+        desc: "An elegant restaurant website with an interactive menu, table reservations, and a gallery.",
+        tags: ["Restaurant", "Dining", "Reservations"],
+        link: "https://the-terrace-restaurant.vercel.app/",
+        external: true,
+        bgClass: "",
+        borderClass: "!border-rose-500/50 hover:!border-rose-400",
+        shadowClass: "shadow-none hover:shadow-[0_0_30px_rgba(244,63,94,0.6)]"
     }
 ];
 
 // Prototype card grid shared by the home page section and the /prototypes page.
-// `linkQuery` is appended to each prototype link (e.g. "?from=home" for the back button).
+// `linkQuery` is appended to each internal prototype link (e.g. "?from=home" for the back button).
+// External prototypes (hosted on their own domain) open in a new tab.
 export const PrototypeCards = ({ linkQuery = "" }) => {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Active Prototype Cards */}
             {prototypes.map((proto, index) => (
                 <SectionTransition key={proto.id} delay={index * 0.1}>
-                    <Link href={`${proto.link}${linkQuery}`} className="block h-full group">
+                    <Link
+                        href={proto.external ? proto.link : `${proto.link}${linkQuery}`}
+                        {...(proto.external && { target: "_blank", rel: "noopener noreferrer" })}
+                        className="block h-full group"
+                    >
                         <Card className={`glass h-full flex flex-col ${proto.bgClass} border ${proto.borderClass} ${proto.shadowClass} p-8 rounded-2xl transition-all duration-500 ease-out transform group-hover:-translate-y-2`}>
                             <div className="text-4xl mb-6 bg-white/5 w-16 h-16 flex items-center justify-center rounded-2xl border border-white/5 group-hover:scale-110 transition-transform duration-500">{proto.icon}</div>
                             <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-white transition-colors">{proto.title}</h3>
@@ -63,17 +80,6 @@ export const PrototypeCards = ({ linkQuery = "" }) => {
                     </Link>
                 </SectionTransition>
             ))}
-
-            {/* Coming Soon Card */}
-            <SectionTransition delay={0.2} className="h-full">
-                <div className="h-full min-h-[380px] flex flex-col items-center justify-center border border-dashed border-white/50 rounded-2xl bg-black/20 backdrop-blur-sm group hover:border-white/80 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-500 cursor-default">
-                    <div className="mb-6 opacity-40 group-hover:opacity-80 transition-opacity duration-500">
-                        {/* Sparkle 3D Emoji */}
-                        <img src="/images/fluent-sparkles.png" alt="Sparkles" className="w-8 h-8 object-contain drop-shadow-md group-hover:animate-pulse" />
-                    </div>
-                    <span className="text-sm font-medium text-white/30 group-hover:text-white/50 transition-colors duration-500 tracking-wide uppercase">More prototypes coming soon</span>
-                </div>
-            </SectionTransition>
         </div>
     );
 };
